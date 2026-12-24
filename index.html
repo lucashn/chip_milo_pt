@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F97316" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Chip e Milo - Português" />
+  <meta name="description" content="Jogo educativo de alfabetização em português com o Chip e o Milo." />
+  <title>Aprendendo Português com o Chip e Milo</title>
+
+  <!-- Fallbacks SVG em Pixel Art (Data URIs) definidos antes do carregamento do corpo -->
+  <script>
+    window.FALLBACK_ASSETS = (function () {
+      const svgToUri = (svg) => "data:image/svg+xml;utf8," + encodeURIComponent(svg.trim());
+
+      // Chip Normal (menino em pixel art: cabelo curto castanho, camisa laranja, calça jeans azul, tênis)
+      const chipNormal = svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <!-- Cabelo curto castanho -->
+          <rect x="4" y="1" width="8" height="3" fill="#78350F"/>
+          <rect x="4" y="3" width="2" height="1" fill="#78350F"/>
+          <rect x="10" y="3" width="2" height="1" fill="#78350F"/>
+          <!-- Cabeça / Rosto -->
+          <rect x="4" y="4" width="8" height="4" fill="#FDBA74"/>
+          <rect x="5" y="4" width="6" height="4" fill="#FED7AA"/>
+          <!-- Olhos -->
+          <rect x="5" y="5" width="2" height="1" fill="#1F2937"/>
+          <rect x="9" y="5" width="2" height="1" fill="#1F2937"/>
+          <!-- Sorriso -->
+          <rect x="7" y="7" width="2" height="1" fill="#9A3412"/>
+          <!-- Camisa laranja em bloco -->
+          <rect x="4" y="8" width="8" height="4" fill="#F97316"/>
+          <rect x="5" y="8" width="6" height="1" fill="#FB923C"/>
+          <!-- Braços -->
+          <rect x="2" y="8" width="2" height="2" fill="#EA580C"/>
+          <rect x="12" y="8" width="2" height="2" fill="#EA580C"/>
+          <rect x="2" y="10" width="2" height="2" fill="#FED7AA"/>
+          <rect x="12" y="10" width="2" height="2" fill="#FED7AA"/>
+          <!-- Calça jeans azul -->
+          <rect x="4" y="12" width="3" height="2" fill="#2563EB"/>
+          <rect x="9" y="12" width="3" height="2" fill="#2563EB"/>
+          <rect x="7" y="12" width="2" height="1" fill="#1D4ED8"/>
+          <!-- Tênis -->
+          <rect x="4" y="14" width="3" height="2" fill="#374151"/>
+          <rect x="9" y="14" width="3" height="2" fill="#374151"/>
+          <rect x="4" y="15" width="3" height="1" fill="#FFFFFF"/>
+          <rect x="9" y="15" width="3" height="1" fill="#FFFFFF"/>
+        </svg>
+      `);
+
+      // Chip Comemorando (menino com braços levantados e sorriso alegre)
+      const chipHappy = svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <!-- Brilhos -->
+          <rect x="1" y="1" width="1" height="1" fill="#FEF08A"/>
+          <rect x="14" y="1" width="1" height="1" fill="#FEF08A"/>
+          <rect x="8" y="0" width="1" height="1" fill="#FFFFFF"/>
+          <!-- Braços levantados -->
+          <rect x="2" y="4" width="2" height="2" fill="#FED7AA"/>
+          <rect x="12" y="4" width="2" height="2" fill="#FED7AA"/>
+          <rect x="2" y="6" width="2" height="3" fill="#EA580C"/>
+          <rect x="12" y="6" width="2" height="3" fill="#EA580C"/>
+          <!-- Cabelo curto castanho -->
+          <rect x="4" y="1" width="8" height="3" fill="#78350F"/>
+          <rect x="4" y="3" width="2" height="1" fill="#78350F"/>
+          <rect x="10" y="3" width="2" height="1" fill="#78350F"/>
+          <!-- Rosto -->
+          <rect x="4" y="4" width="8" height="4" fill="#FED7AA"/>
+          <!-- Olhos felizes -->
+          <rect x="5" y="5" width="2" height="1" fill="#1F2937"/>
+          <rect x="9" y="5" width="2" height="1" fill="#1F2937"/>
+          <!-- Bochechas -->
+          <rect x="4" y="6" width="1" height="1" fill="#F87171"/>
+          <rect x="11" y="6" width="1" height="1" fill="#F87171"/>
+          <!-- Sorrisão -->
+          <rect x="6" y="6" width="4" height="2" fill="#DC2626"/>
+          <rect x="6" y="6" width="4" height="1" fill="#FFFFFF"/>
+          <!-- Camisa laranja -->
+          <rect x="4" y="8" width="8" height="4" fill="#F97316"/>
+          <rect x="5" y="8" width="6" height="1" fill="#FB923C"/>
+          <!-- Calça jeans azul -->
+          <rect x="4" y="12" width="3" height="2" fill="#2563EB"/>
+          <rect x="9" y="12" width="3" height="2" fill="#2563EB"/>
+          <!-- Tênis -->
+          <rect x="4" y="14" width="3" height="2" fill="#374151"/>
+          <rect x="9" y="14" width="3" height="2" fill="#374151"/>
+          <rect x="4" y="15" width="3" height="1" fill="#FFFFFF"/>
+          <rect x="9" y="15" width="3" height="1" fill="#FFFFFF"/>
+        </svg>
+      `);
+
+      // Milo Normal (pássaro azul claro com bico amarelo, asas e patinhas)
+      const miloNormal = svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <!-- Crista -->
+          <rect x="7" y="1" width="2" height="2" fill="#0284C7"/>
+          <rect x="6" y="2" width="1" height="1" fill="#38BDF8"/>
+          <!-- Cabeça e corpo -->
+          <rect x="4" y="3" width="8" height="9" fill="#38BDF8"/>
+          <rect x="5" y="3" width="6" height="1" fill="#7DD3FC"/>
+          <!-- Barriguinha clara -->
+          <rect x="6" y="8" width="4" height="4" fill="#E0F2FE"/>
+          <!-- Asas -->
+          <rect x="2" y="6" width="2" height="4" fill="#0284C7"/>
+          <rect x="12" y="6" width="2" height="4" fill="#0284C7"/>
+          <!-- Olhos -->
+          <rect x="5" y="5" width="2" height="2" fill="#0F172A"/>
+          <rect x="9" y="5" width="2" height="2" fill="#0F172A"/>
+          <rect x="5" y="5" width="1" height="1" fill="#FFFFFF"/>
+          <rect x="9" y="5" width="1" height="1" fill="#FFFFFF"/>
+          <!-- Bico amarelo -->
+          <rect x="7" y="7" width="2" height="2" fill="#FACC15"/>
+          <rect x="7" y="8" width="2" height="1" fill="#EAB308"/>
+          <!-- Patinhas -->
+          <rect x="5" y="12" width="2" height="2" fill="#F59E0B"/>
+          <rect x="9" y="12" width="2" height="2" fill="#F59E0B"/>
+          <rect x="4" y="14" width="3" height="1" fill="#D97706"/>
+          <rect x="9" y="14" width="3" height="1" fill="#D97706"/>
+        </svg>
+      `);
+
+      // Milo Comemorando (asas abertas e pulando)
+      const miloHappy = svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <!-- Brilhos -->
+          <rect x="2" y="1" width="1" height="1" fill="#FEF08A"/>
+          <rect x="13" y="1" width="1" height="1" fill="#FEF08A"/>
+          <!-- Crista -->
+          <rect x="7" y="1" width="2" height="2" fill="#0284C7"/>
+          <!-- Asas abertas para cima -->
+          <rect x="1" y="3" width="3" height="3" fill="#0284C7"/>
+          <rect x="12" y="3" width="3" height="3" fill="#0284C7"/>
+          <rect x="2" y="3" width="2" height="1" fill="#7DD3FC"/>
+          <rect x="12" y="3" width="2" height="1" fill="#7DD3FC"/>
+          <!-- Corpo -->
+          <rect x="4" y="3" width="8" height="8" fill="#38BDF8"/>
+          <rect x="6" y="8" width="4" height="3" fill="#E0F2FE"/>
+          <!-- Olhos felizes -->
+          <rect x="5" y="5" width="2" height="1" fill="#0F172A"/>
+          <rect x="9" y="5" width="2" height="1" fill="#0F172A"/>
+          <!-- Bico aberto alegre -->
+          <rect x="7" y="6" width="2" height="2" fill="#FACC15"/>
+          <rect x="7" y="8" width="2" height="1" fill="#EA580C"/>
+          <!-- Patinhas -->
+          <rect x="5" y="11" width="2" height="2" fill="#F59E0B"/>
+          <rect x="9" y="11" width="2" height="2" fill="#F59E0B"/>
+        </svg>
+      `);
+
+      // Dupla Chip (menino) e Milo (pássaro azul claro) na Tela Inicial
+      const duo = svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 18" shape-rendering="crispEdges">
+          <!-- CHIP MENINO (Esquerda) -->
+          <rect x="5" y="2" width="8" height="3" fill="#78350F"/>
+          <rect x="5" y="5" width="8" height="4" fill="#FED7AA"/>
+          <rect x="6" y="6" width="2" height="1" fill="#1F2937"/>
+          <rect x="10" y="6" width="2" height="1" fill="#1F2937"/>
+          <rect x="8" y="8" width="2" height="1" fill="#9A3412"/>
+          <rect x="5" y="9" width="8" height="4" fill="#F97316"/>
+          <rect x="6" y="9" width="6" height="1" fill="#FB923C"/>
+          <rect x="3" y="9" width="2" height="2" fill="#EA580C"/>
+          <rect x="13" y="9" width="2" height="2" fill="#EA580C"/>
+          <rect x="3" y="11" width="2" height="2" fill="#FED7AA"/>
+          <rect x="13" y="11" width="2" height="2" fill="#FED7AA"/>
+          <rect x="5" y="13" width="3" height="2" fill="#2563EB"/>
+          <rect x="10" y="13" width="3" height="2" fill="#2563EB"/>
+          <rect x="5" y="15" width="3" height="2" fill="#374151"/>
+          <rect x="10" y="15" width="3" height="2" fill="#374151"/>
+
+          <!-- Coraçãozinho entre eles -->
+          <rect x="17" y="3" width="1" height="1" fill="#EF4444"/>
+          <rect x="19" y="3" width="1" height="1" fill="#EF4444"/>
+          <rect x="16" y="4" width="5" height="1" fill="#EF4444"/>
+          <rect x="17" y="5" width="3" height="1" fill="#EF4444"/>
+          <rect x="18" y="6" width="1" height="1" fill="#EF4444"/>
+
+          <!-- MILO (Direita) -->
+          <rect x="26" y="2" width="2" height="2" fill="#0284C7"/>
+          <rect x="23" y="4" width="8" height="9" fill="#38BDF8"/>
+          <rect x="24" y="4" width="6" height="1" fill="#7DD3FC"/>
+          <rect x="25" y="9" width="4" height="4" fill="#E0F2FE"/>
+          <rect x="21" y="7" width="2" height="4" fill="#0284C7"/>
+          <rect x="31" y="7" width="2" height="4" fill="#0284C7"/>
+          <rect x="24" y="6" width="2" height="2" fill="#0F172A"/>
+          <rect x="28" y="6" width="2" height="2" fill="#0F172A"/>
+          <rect x="24" y="6" width="1" height="1" fill="#FFFFFF"/>
+          <rect x="28" y="6" width="1" height="1" fill="#FFFFFF"/>
+          <rect x="26" y="8" width="2" height="2" fill="#FACC15"/>
+          <rect x="24" y="13" width="2" height="2" fill="#F59E0B"/>
+          <rect x="28" y="13" width="2" height="2" fill="#F59E0B"/>
+          <rect x="23" y="15" width="3" height="1" fill="#D97706"/>
+          <rect x="28" y="15" width="3" height="1" fill="#D97706"/>
+        </svg>
+      `);
+
+      // Diamante
+      const diamond = svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="6" y="2" width="4" height="1" fill="#0E7490"/>
+          <rect x="4" y="3" width="8" height="2" fill="#22D3EE"/>
+          <rect x="3" y="5" width="10" height="5" fill="#06B6D4"/>
+          <rect x="4" y="10" width="8" height="2" fill="#0891B2"/>
+          <rect x="6" y="12" width="4" height="2" fill="#0E7490"/>
+          <rect x="5" y="4" width="3" height="3" fill="#CFFAFE"/>
+          <rect x="4" y="6" width="2" height="2" fill="#67E8F9"/>
+          <rect x="9" y="8" width="2" height="2" fill="#155E75"/>
+        </svg>
+      `);
+
+      // Esmeralda
+      const emerald = svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="5" y="2" width="6" height="1" fill="#065F46"/>
+          <rect x="4" y="3" width="8" height="2" fill="#10B981"/>
+          <rect x="3" y="5" width="10" height="6" fill="#059669"/>
+          <rect x="4" y="11" width="8" height="2" fill="#047857"/>
+          <rect x="5" y="13" width="6" height="1" fill="#065F46"/>
+          <rect x="5" y="4" width="3" height="4" fill="#A7F3D0"/>
+          <rect x="6" y="5" width="2" height="6" fill="#34D399"/>
+          <rect x="9" y="8" width="2" height="3" fill="#064E3B"/>
+        </svg>
+      `);
+
+      // Lingote de Ouro
+      const gold = svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="5" y="4" width="8" height="2" fill="#FEF08A"/>
+          <rect x="3" y="6" width="10" height="2" fill="#FACC15"/>
+          <rect x="2" y="8" width="12" height="3" fill="#EAB308"/>
+          <rect x="2" y="11" width="12" height="2" fill="#A16207"/>
+          <rect x="4" y="5" width="6" height="1" fill="#FFFFFF"/>
+          <rect x="3" y="7" width="3" height="2" fill="#FEF08A"/>
+          <rect x="11" y="8" width="2" height="3" fill="#CA8A04"/>
+        </svg>
+      `);
+
+      // Lingote de Ferro
+      const iron = svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="5" y="4" width="8" height="2" fill="#F3F4F6"/>
+          <rect x="3" y="6" width="10" height="2" fill="#D1D5DB"/>
+          <rect x="2" y="8" width="12" height="3" fill="#9CA3AF"/>
+          <rect x="2" y="11" width="12" height="2" fill="#4B5563"/>
+          <rect x="4" y="5" width="6" height="1" fill="#FFFFFF"/>
+          <rect x="3" y="7" width="3" height="2" fill="#E5E7EB"/>
+          <rect x="11" y="8" width="2" height="3" fill="#6B7280"/>
+        </svg>
+      `);
+
+      return {
+        chipNormal,
+        chipHappy,
+        miloNormal,
+        miloHappy,
+        duo,
+        diamond,
+        emerald,
+        gold,
+        iron
+      };
+    })();
+
+    // Helper global para onerror em qualquer imagem
+    function applyFallback(imgEl, key) {
+      if (!imgEl || !window.FALLBACK_ASSETS[key]) return;
+      imgEl.onerror = null; // evita loop infinito
+      imgEl.src = window.FALLBACK_ASSETS[key];
+    }
+  </script>
+
+  <style>
+    /* Reset e Otimização Touch */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: "Courier New", Courier, monospace, sans-serif;
+      touch-action: manipulation;
+      user-select: none;
+      overflow-x: hidden;
+      color: #1F2937;
+    }
+
+    /* Cenário Laranja Vibrante (#F97316 -> #FDBA74) + Gramado/Terra (#5D9C31 / #866043) */
+    body {
+      background: linear-gradient(180deg, #F97316 0%, #FB923C 45%, #FDBA74 100%);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Camada fixa de gramado e terra na base estilo Minecraft */
+    .ground-backdrop {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 88px;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        /* Borda pixelada de grama */
+        repeating-linear-gradient(
+          90deg,
+          #5D9C31 0px, #5D9C31 24px,
+          #4E8726 24px, #4E8726 48px,
+          #6AB03A 48px, #6AB03A 72px
+        ) top / 100% 24px no-repeat,
+        /* Franja de transição grama/terra */
+        repeating-linear-gradient(
+          90deg,
+          #5D9C31 0px, #5D9C31 12px,
+          #866043 12px, #866043 24px
+        ) 0 24px / 100% 8px no-repeat,
+        /* Terra com variação de blocos */
+        repeating-linear-gradient(
+          90deg,
+          #866043 0px, #866043 32px,
+          #755238 32px, #755238 64px,
+          #946D4E 64px, #946D4E 96px
+        ) 0 32px / 100% 100% no-repeat;
+      border-top: 4px solid #3D6B1D;
+    }
+
+    /* Estrutura Principal */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 14px 104px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Estilo de Bloco 3D chanfrado (inspirado em Minecraft) */
+    .block-panel {
+      background: #E5E7EB;
+      border: 4px solid #1F2937;
+      box-shadow:
+        inset 4px 4px 0 rgba(255, 255, 255, 0.85),
+        inset -4px -4px 0 rgba(0, 0, 0, 0.25),
+        0 6px 0 rgba(0, 0, 0, 0.35);
+      border-radius: 6px;
+    }
+
+    .block-btn {
+      font-family: inherit;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      border: 4px solid #1F2937;
+      border-radius: 6px;
+      box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.45),
+        inset -3px -3px 0 rgba(0, 0, 0, 0.32),
+        0 4px 0 rgba(0, 0, 0, 0.35);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      touch-action: manipulation;
+    }
+
+    .block-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .block-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        inset 3px 3px 0 rgba(0, 0, 0, 0.2),
+        inset -2px -2px 0 rgba(255, 255, 255, 0.25),
+        0 1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    /* Variações de cores de botão */
+    .btn-orange { background: #F97316; color: #FFFFFF; text-shadow: 2px 2px 0 #9A3412; }
+    .btn-blue   { background: #38BDF8; color: #0F172A; text-shadow: 1px 1px 0 rgba(255,255,255,0.5); }
+    .btn-green  { background: #5D9C31; color: #FFFFFF; text-shadow: 2px 2px 0 #2D5213; }
+    .btn-gold   { background: #FACC15; color: #1F2937; }
+    .btn-red    { background: #EF4444; color: #FFFFFF; text-shadow: 2px 2px 0 #991B1B; }
+    .btn-gray   { background: #9CA3AF; color: #111827; }
+    .btn-stone  { background: #D1D5DB; color: #111827; }
+
+    /* Barra Superior */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #866043;
+      border: 4px solid #3B281B;
+      box-shadow:
+        inset 3px 3px 0 #A87C59,
+        inset -3px -3px 0 #5C402B,
+        0 5px 0 rgba(0,0,0,0.3);
+      border-radius: 6px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #FEF3C7;
+      font-weight: 900;
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      text-shadow: 2px 2px 0 #3B281B;
+      cursor: pointer;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .top-controls .block-btn {
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    /* Telas */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .screen.active {
+      display: flex;
+    }
+
+    /* TELA INICIAL */
+    .hero-card {
+      padding: 20px 16px;
+      text-align: center;
+      background: #FFFBEB;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 4.2vw, 2.35rem);
+      line-height: 1.15;
+      color: #C2410C;
+      text-shadow: 3px 3px 0 #FDE68A, 5px 5px 0 #7C2D12;
+      font-weight: 900;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: clamp(0.95rem, 2.3vw, 1.12rem);
+      color: #4B5563;
+      font-weight: 700;
+    }
+
+    .hero-duo {
+      width: clamp(150px, 28vw, 220px);
+      height: auto;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.2));
+      animation: floatBounce 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Grid dos 4 Botões de Nível */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .levels-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .level-btn {
+      width: 100%;
+      padding: 14px 16px;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 12px;
+      min-height: 92px;
+      text-transform: none;
+    }
+
+    .level-badge {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      background: #1F2937;
+      color: #FDE047;
+      border: 3px solid #FFFFFF;
+      border-radius: 4px;
+      box-shadow: inset -2px -2px 0 rgba(0,0,0,0.4);
+      text-shadow: none;
+    }
+
+    .level-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .level-desc {
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      font-weight: 800;
+      line-height: 1.25;
+      text-shadow: none;
+    }
+
+    .level-stars {
+      font-size: 0.85rem;
+      font-weight: 900;
+      opacity: 0.95;
+      white-space: nowrap;
+    }
+
+    /* TELA DE JOGO */
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #374151;
+      color: #FFFFFF;
+      border: 4px solid #111827;
+      border-radius: 6px;
+      box-shadow: inset 3px 3px 0 #4B5563, inset -3px -3px 0 #1F2937;
+    }
+
+    .xp-wrap {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .xp-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #84CC16;
+    }
+
+    /* Barra de Progresso estilo XP do Minecraft */
+    .xp-bar-track {
+      width: 100%;
+      height: 20px;
+      background: #111827;
+      border: 3px solid #000000;
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(180deg, #A3E635 0%, #65A30D 60%, #4D7C0F 100%);
+      transition: width 0.35s ease;
+    }
+
+    .xp-bar-segments {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      pointer-events: none;
+    }
+
+    .xp-bar-segments span {
+      border-right: 2px solid rgba(0, 0, 0, 0.45);
+    }
+    .xp-bar-segments span:last-child {
+      border-right: none;
+    }
+
+    /* Área Central do Desafio */
+    .challenge-card {
+      background: #FFFBEB;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 110px 1fr 110px;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .challenge-card {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .mascot-col {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 20px;
+      }
+    }
+
+    .mascot-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mascot-img {
+      width: 84px;
+      height: 84px;
+      image-rendering: pixelated;
+      object-fit: contain;
+    }
+
+    .mascot-tag {
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border: 2px solid #1F2937;
+      border-radius: 4px;
+    }
+
+    .tag-chip { background: #FDBA74; color: #7C2D12; }
+    .tag-milo { background: #BAE6FD; color: #0C4A6E; }
+
+    .prompt-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .prompt-text {
+      margin: 0;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 900;
+      color: #1F2937;
+    }
+
+    .item-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: #FEF3C7;
+      border: 4px solid #D97706;
+      border-radius: 8px;
+      padding: 12px 20px;
+      min-width: 190px;
+      box-shadow: inset 3px 3px 0 #FFFFFF, inset -3px -3px 0 #FCD34D;
+    }
+
+    .item-emoji {
+      font-size: 3.6rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 0 rgba(0,0,0,0.15));
+    }
+
+    /* Caixas de Letras (Slots estilo inventário) */
+    .word-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .letter-slot {
+      width: 48px;
+      height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      font-weight: 900;
+      border: 4px solid #374151;
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: #111827;
+      box-shadow: inset 2px 2px 0 rgba(0,0,0,0.1);
+      text-transform: uppercase;
+    }
+
+    .letter-slot.slot-target {
+      background: #FEF08A;
+      border-color: #CA8A04;
+      animation: pulseTarget 1.1s ease-in-out infinite;
+    }
+
+    .letter-slot.slot-done {
+      background: #86EFAC;
+      border-color: #16A34A;
+      color: #14532D;
+    }
+
+    .letter-slot.slot-given {
+      background: #E5E7EB;
+      border-color: #6B7280;
+      color: #374151;
+    }
+
+    .letter-slot.slot-error {
+      background: #FCA5A5;
+      border-color: #DC2626;
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes pulseTarget {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .feedback-banner {
+      min-height: 28px;
+      font-size: 1rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    .feedback-ok {
+      background: #DCFCE7;
+      color: #166534;
+      border: 2px solid #22C55E;
+    }
+
+    .feedback-err {
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 2px solid #EF4444;
+    }
+
+    /* Teclado Virtual estilo blocos */
+    .keyboard-panel {
+      padding: 12px 8px;
+      background: #6B7280;
+      border: 4px solid #1F2937;
+      border-radius: 6px;
+      box-shadow: inset 3px 3px 0 #9CA3AF, inset -3px -3px 0 #374151;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .kb-key {
+      flex: 1;
+      max-width: 62px;
+      min-width: 28px;
+      height: clamp(46px, 7.5vw, 58px);
+      font-family: inherit;
+      font-size: clamp(1rem, 2.8vw, 1.35rem);
+      font-weight: 900;
+      background: #F3F4F6;
+      color: #111827;
+      border: 3px solid #1F2937;
+      border-radius: 5px;
+      box-shadow:
+        inset 2px 2px 0 #FFFFFF,
+        inset -2px -2px 0 #9CA3AF,
+        0 3px 0 #1F2937;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kb-key:active, .kb-key.kb-pressed {
+      transform: translateY(2px);
+      box-shadow: inset 2px 2px 0 #9CA3AF, 0 1px 0 #1F2937;
+    }
+
+    .kb-key.kb-hint {
+      background: #FACC15;
+      border-color: #854D0E;
+      color: #111827;
+      box-shadow:
+        inset 2px 2px 0 #FEF08A,
+        inset -2px -2px 0 #CA8A04,
+        0 3px 0 #854D0E;
+      animation: pulseTarget 1s infinite;
+    }
+
+    .kb-key.kb-correct {
+      background: #4ADE80;
+      border-color: #14532D;
+    }
+
+    .kb-key.kb-wrong {
+      background: #F87171;
+      border-color: #7F1D1D;
+    }
+
+    /* TELA DE VITÓRIA */
+    .victory-card {
+      background: #FFFBEB;
+      padding: 24px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .victory-mascots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .victory-mascots img {
+      width: clamp(92px, 18vw, 128px);
+      height: clamp(92px, 18vw, 128px);
+      image-rendering: pixelated;
+      animation: floatBounce 1.4s ease-in-out infinite;
+    }
+
+    .reward-showcase {
+      background: #1F2937;
+      border: 4px solid #FACC15;
+      border-radius: 8px;
+      padding: 16px 24px;
+      color: #FEF08A;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: inset 0 0 0 3px #854D0E;
+    }
+
+    .reward-showcase img {
+      width: 86px;
+      height: 86px;
+      image-rendering: pixelated;
+    }
+
+    .victory-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .victory-actions .block-btn {
+      padding: 14px 20px;
+      font-size: 1rem;
+    }
+
+    /* MODAL DO BAÚ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: #D1D5DB;
+      border: 5px solid #1F2937;
+      border-radius: 8px;
+      box-shadow: inset 4px 4px 0 #F3F4F6, inset -4px -4px 0 #6B7280, 0 10px 0 rgba(0,0,0,0.45);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #6B7280;
+      padding-bottom: 8px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #111827;
+    }
+
+    .chest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .chest-slot {
+      background: #4B5563;
+      border: 4px solid #1F2937;
+      border-radius: 6px;
+      box-shadow: inset 3px 3px 0 #1F2937, inset -2px -2px 0 #9CA3AF;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+    }
+
+    .chest-slot img {
+      width: 48px;
+      height: 48px;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+
+    .chest-slot-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #E5E7EB;
+    }
+
+    .chest-slot-count {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #FDE047;
+    }
+
+    .stars-summary {
+      background: #FFFBEB;
+      border: 3px solid #92400E;
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .clear-confirm-box {
+      display: none;
+      background: #FEE2E2;
+      border: 3px solid #DC2626;
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clear-confirm-box.open {
+      display: flex;
+    }
+
+    .clear-confirm-box p {
+      margin: 0;
+      font-weight: 900;
+      color: #991B1B;
+      font-size: 0.92rem;
+    }
+
+    .clear-confirm-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="ground-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- BARRA SUPERIOR -->
+    <header class="top-bar">
+      <div class="brand-mini" id="btnHomeLogo" title="Voltar ao início">
+        <span>🟧</span>
+        <span>Chip &amp; Milo</span>
+        <span>🐦</span>
+      </div>
+
+      <div class="top-controls">
+        <button id="btnToggleVoice" class="block-btn btn-blue" type="button">🗣️ Voz: ON</button>
+        <button id="btnToggleSound" class="block-btn btn-green" type="button">🔊 Som: ON</button>
+        <button id="btnOpenChest" class="block-btn btn-gold" type="button">🧰 Baú (<span id="topChestTotal">0</span>)</button>
+      </div>
+    </header>
+
+    <!-- TELA INICIAL -->
+    <main id="screenHome" class="screen active">
+      <section class="block-panel hero-card">
+        <img
+          src="img/milo_and_chip.webp"
+          alt="Chip e Milo"
+          class="hero-duo"
+          onerror="applyFallback(this, 'duo')"
+        />
+        <h1 class="hero-title">Aprendendo Português com o Chip e Milo</h1>
+        <p class="hero-subtitle">Escolha um nível abaixo para brincar e ganhar tesouros no seu Baú!</p>
+      </section>
+
+      <section class="levels-grid" aria-label="Níveis educativos">
+        <button class="block-btn btn-orange level-btn" data-level="1" type="button">
+          <span class="level-badge">Nível 1</span>
+          <span class="level-info">
+            <span class="level-desc">Aprender a encontrar as letras no teclado</span>
+            <span class="level-stars" id="starsLvl1">⭐ 0</span>
+          </span>
+        </button>
+
+        <button class="block-btn btn-blue level-btn" data-level="2" type="button">
+          <span class="level-badge">Nível 2</span>
+          <span class="level-info">
+            <span class="level-desc">Encontrar a letra no teclado (sem destaque)</span>
+            <span class="level-stars" id="starsLvl2">⭐ 0</span>
+          </span>
+        </button>
+
+        <button class="block-btn btn-green level-btn" data-level="3" type="button">
+          <span class="level-badge">Nível 3</span>
+          <span class="level-info">
+            <span class="level-desc">Digitar a letra inicial da palavra</span>
+            <span class="level-stars" id="starsLvl3">⭐ 0</span>
+          </span>
+        </button>
+
+        <button class="block-btn btn-gold level-btn" data-level="4" type="button">
+          <span class="level-badge">Nível 4</span>
+          <span class="level-info">
+            <span class="level-desc">Digitar a palavra completa</span>
+            <span class="level-stars" id="starsLvl4">⭐ 0</span>
+          </span>
+        </button>
+      </section>
+    </main>
+
+    <!-- TELA DE JOGO -->
+    <section id="screenGame" class="screen">
+      <div class="game-hud">
+        <button id="btnBackHome" class="block-btn btn-stone" type="button" style="padding:8px 12px;font-size:0.85rem;">⬅ Início</button>
+        <div class="xp-wrap">
+          <div class="xp-label">
+            <span id="hudLevelTitle">Nível 1</span>
+            <span id="hudProgressText">0 / 6</span>
+          </div>
+          <div class="xp-bar-track" aria-label="Progresso da sessão">
+            <div id="xpBarFill" class="xp-bar-fill"></div>
+            <div class="xp-bar-segments">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+        <button id="btnRepeatVoice" class="block-btn btn-blue" type="button" style="padding:8px 12px;font-size:0.85rem;">🔊 Ouvir</button>
+      </div>
+
+      <div class="block-panel challenge-card">
+        <div class="mascot-col">
+          <div class="mascot-box">
+            <img id="gameChipImg" src="img/chip.webp" alt="Chip" class="mascot-img" onerror="applyFallback(this, 'chipNormal')" />
+            <span class="mascot-tag tag-chip">CHIP</span>
+          </div>
+        </div>
+
+        <div class="prompt-area">
+          <p id="promptText" class="prompt-text">Encontre a letra no teclado!</p>
+
+          <div class="item-showcase" id="itemShowcase">
+            <div id="itemEmoji" class="item-emoji" aria-hidden="true">🍎</div>
+            <div id="wordSlots" class="word-slots"></div>
+          </div>
+
+          <div id="feedbackBanner" class="feedback-banner" aria-live="polite"></div>
+        </div>
+
+        <div class="mascot-col">
+          <div class="mascot-box">
+            <img id="gameMiloImg" src="img/milo.webp" alt="Milo" class="mascot-img" onerror="applyFallback(this, 'miloNormal')" />
+            <span class="mascot-tag tag-milo">MILO</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teclado Virtual QWERTY PT-BR -->
+      <div id="virtualKeyboard" class="keyboard-panel" aria-label="Teclado virtual"></div>
+    </section>
+
+    <!-- TELA DE VITÓRIA -->
+    <section id="screenVictory" class="screen">
+      <div class="block-panel victory-card">
+        <h2 style="margin:0;font-size:clamp(1.5rem,4vw,2.2rem);color:#15803D;text-shadow:2px 2px 0 #BBF7D0;">
+          🎉 Parabéns! Nível Concluído!
+        </h2>
+
+        <div class="victory-mascots">
+          <img src="img/chip2.webp" alt="Chip comemorando" onerror="applyFallback(this, 'chipHappy')" />
+          <img src="img/milo2.webp" alt="Milo comemorando" onerror="applyFallback(this, 'miloHappy')" />
+        </div>
+
+        <div class="reward-showcase">
+          <div style="font-weight:900;font-size:1rem;">Você ganhou no Baú:</div>
+          <img id="victoryRewardImg" src="img/diamond.webp" alt="Recompensa" />
+          <div id="victoryRewardName" style="font-size:1.3rem;font-weight:900;">Diamante</div>
+        </div>
+
+        <div class="victory-actions">
+          <button id="btnPlayAgain" class="block-btn btn-green" type="button">🔄 Jogar de Novo</button>
+          <button id="btnVictoryHome" class="block-btn btn-orange" type="button">🏠 Escolher Nível</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL DO BAÚ -->
+  <div id="chestModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="chestModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="chestModalTitle" class="modal-title">🧰 Meu Baú de Tesouros</h3>
+        <button id="btnCloseChest" class="block-btn btn-gray" type="button" style="padding:6px 12px;font-size:0.9rem;">✖</button>
+      </div>
+
+      <div class="chest-grid">
+        <div class="chest-slot">
+          <img src="img/diamond.webp" alt="Diamante" onerror="applyFallback(this, 'diamond')" />
+          <div>
+            <div class="chest-slot-name">Diamante</div>
+            <div class="chest-slot-count" id="countDiamond">0</div>
+          </div>
+        </div>
+        <div class="chest-slot">
+          <img src="img/emerald.webp" alt="Esmeralda" onerror="applyFallback(this, 'emerald')" />
+          <div>
+            <div class="chest-slot-name">Esmeralda</div>
+            <div class="chest-slot-count" id="countEmerald">0</div>
+          </div>
+        </div>
+        <div class="chest-slot">
+          <img src="img/gold.webp" alt="Lingote de Ouro" onerror="applyFallback(this, 'gold')" />
+          <div>
+            <div class="chest-slot-name">Lingote de Ouro</div>
+            <div class="chest-slot-count" id="countGold">0</div>
+          </div>
+        </div>
+        <div class="chest-slot">
+          <img src="img/iron.png" alt="Lingote de Ferro" onerror="applyFallback(this, 'iron')" />
+          <div>
+            <div class="chest-slot-name">Lingote de Ferro</div>
+            <div class="chest-slot-count" id="countIron">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stars-summary">
+        <div>Nível 1: ⭐ <span id="modalStars1">0</span></div>
+        <div>Nível 2: ⭐ <span id="modalStars2">0</span></div>
+        <div>Nível 3: ⭐ <span id="modalStars3">0</span></div>
+        <div>Nível 4: ⭐ <span id="modalStars4">0</span></div>
+      </div>
+
+      <!-- Confirmação visual integrada (sem alert/confirm) -->
+      <div id="clearConfirmBox" class="clear-confirm-box">
+        <p>Tem certeza que deseja apagar todos os tesouros e estrelas?</p>
+        <div class="clear-confirm-actions">
+          <button id="btnConfirmClear" class="block-btn btn-red" type="button" style="padding:8px 14px;font-size:0.85rem;">✅ Sim, apagar tudo</button>
+          <button id="btnCancelClear" class="block-btn btn-stone" type="button" style="padding:8px 14px;font-size:0.85rem;">✖ Cancelar</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <button id="btnAskClear" class="block-btn btn-red" type="button" style="padding:10px 14px;font-size:0.85rem;">🗑️ Limpar Histórico e Baú</button>
+        <button id="btnCloseChestBottom" class="block-btn btn-green" type="button" style="padding:10px 16px;font-size:0.85rem;">✔ Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================
+         1. CONFIGURAÇÃO E DADOS
+         ======================== */
+      const STORAGE_KEY = "chip_milo_alfabetizacao_v1";
+      const SESSION_TOTAL = 6;
+
+      // Lista de itens do Minecraft em português (até 7 letras, sem acento para facilitar alfabetização)
+      const MINECRAFT_ITEMS = [
+        { word: "PAO", emoji: "🍞" },
+        { word: "OVO", emoji: "🥚" },
+        { word: "MEL", emoji: "🍯" },
+        { word: "OSSO", emoji: "🦴" },
+        { word: "BARCO", emoji: "🚣" },
+        { word: "LIVRO", emoji: "📘" },
+        { word: "PORTA", emoji: "🚪" },
+        { word: "CAMA", emoji: "🛏️" },
+        { word: "AREIA", emoji: "🏖️" },
+        { word: "PEDRA", emoji: "🪨" },
+        { word: "FERRO", emoji: "⛓️" },
+        { word: "OURO", emoji: "🥇" },
+        { word: "ARCO", emoji: "🏹" },
+        { word: "BALDE", emoji: "🪣" },
+        { word: "BOLO", emoji: "🎂" },
+        { word: "TOCHA", emoji: "🔥" },
+        { word: "TRIGO", emoji: "🌾" },
+        { word: "MAPA", emoji: "🗺️" },
+        { word: "PEIXE", emoji: "🐟" },
+        { word: "VIDRO", emoji: "🪟" },
+        { word: "CARNE", emoji: "🥩" },
+        { word: "LA", emoji: "🐑" }
+      ];
+
+      const REWARDS = [
+        { id: "diamond", name: "Diamante", src: "img/diamond.webp", fallback: "diamond" },
+        { id: "emerald", name: "Esmeralda", src: "img/emerald.webp", fallback: "emerald" },
+        { id: "gold", name: "Lingote de Ouro", src: "img/gold.webp", fallback: "gold" },
+        { id: "iron", name: "Lingote de Ferro", src: "img/iron.png", fallback: "iron" }
+      ];
+
+      const KB_ROWS = [
+        ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+        ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+        ["Z", "X", "C", "V", "B", "N", "M"]
+      ];
+
+      const DEFAULT_STATE = {
+        stars: { 1: 0, 2: 0, 3: 0, 4: 0 },
+        chest: { diamond: 0, emerald: 0, gold: 0, iron: 0 },
+        voiceEnabled: true,
+        soundEnabled: true
+      };
+
+      /* ========================
+         2. PERSISTÊNCIA LOCAL
+         ======================== */
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          return {
+            stars: { ...DEFAULT_STATE.stars, ...(parsed.stars || {}) },
+            chest: { ...DEFAULT_STATE.chest, ...(parsed.chest || {}) },
+            voiceEnabled: parsed.voiceEnabled !== undefined ? !!parsed.voiceEnabled : true,
+            soundEnabled: parsed.soundEnabled !== undefined ? !!parsed.soundEnabled : true
+          };
+        } catch (e) {
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saveState));
+        } catch (e) {
+          // Ignora se localStorage estiver bloqueado
+        }
+      }
+
+      let saveState = loadData();
+
+      /* ========================
+         3. ÁUDIO & VOZ (PT-BR)
+         ======================== */
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playSynthSuccess() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+          gain.gain.setValueAtTime(0.18, now + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.07);
+          osc.stop(now + idx * 0.07 + 0.24);
+        });
+      }
+
+      function playSynthError() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+
+      function playAudioWithFallback(src, fallbackFn) {
+        if (!saveState.soundEnabled) return;
+        try {
+          const audio = new Audio(src);
+          let fellBack = false;
+          const triggerFallback = () => {
+            if (!fellBack) {
+              fellBack = true;
+              fallbackFn();
+            }
+          };
+          audio.addEventListener("error", triggerFallback, { once: true });
+          const p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(triggerFallback);
+          }
+        } catch (e) {
+          fallbackFn();
+        }
+      }
+
+      function playSuccessSound() {
+        const n = Math.floor(Math.random() * 3) + 1;
+        playAudioWithFallback(`audio/acerto${n}.wav`, playSynthSuccess);
+      }
+
+      function playErrorSound() {
+        playAudioWithFallback("audio/erro1.wav", playSynthError);
+      }
+
+      function speakText(text) {
+        if (!saveState.voiceEnabled) return;
+        if (!("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "pt-BR";
+          utter.rate = 0.92;
+          utter.pitch = 1.1;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          // Silencioso se não suportado
+        }
+      }
+
+      /* ========================
+         4. ESTADO DO JOGO
+         ======================== */
+      let currentLevel = 1;
+      let sessionIndex = 0;
+      let sessionQueue = [];
+      let currentItem = null;
+      let targetLetters = [];
+      let typedIndex = 0;
+      let isLocked = false;
+      let lastSpokenPrompt = "";
+
+      /* ========================
+         5. REFERÊNCIAS DO DOM
+         ======================== */
+      const screenHome = document.getElementById("screenHome");
+      const screenGame = document.getElementById("screenGame");
+      const screenVictory = document.getElementById("screenVictory");
+
+      const btnToggleVoice = document.getElementById("btnToggleVoice");
+      const btnToggleSound = document.getElementById("btnToggleSound");
+      const btnOpenChest = document.getElementById("btnOpenChest");
+      const btnHomeLogo = document.getElementById("btnHomeLogo");
+      const btnBackHome = document.getElementById("btnBackHome");
+      const btnRepeatVoice = document.getElementById("btnRepeatVoice");
+      const btnPlayAgain = document.getElementById("btnPlayAgain");
+      const btnVictoryHome = document.getElementById("btnVictoryHome");
+
+      const hudLevelTitle = document.getElementById("hudLevelTitle");
+      const hudProgressText = document.getElementById("hudProgressText");
+      const xpBarFill = document.getElementById("xpBarFill");
+      const promptText = document.getElementById("promptText");
+      const itemEmoji = document.getElementById("itemEmoji");
+      const wordSlots = document.getElementById("wordSlots");
+      const feedbackBanner = document.getElementById("feedbackBanner");
+      const virtualKeyboard = document.getElementById("virtualKeyboard");
+      const gameChipImg = document.getElementById("gameChipImg");
+      const gameMiloImg = document.getElementById("gameMiloImg");
+
+      const chestModal = document.getElementById("chestModal");
+      const clearConfirmBox = document.getElementById("clearConfirmBox");
+
+      /* ========================
+         6. RENDERIZAÇÃO DE UI
+         ======================== */
+      function showScreen(target) {
+        [screenHome, screenGame, screenVictory].forEach((s) => s.classList.remove("active"));
+        target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateCountersUI() {
+        for (let i = 1; i <= 4; i++) {
+          const el = document.getElementById(`starsLvl${i}`);
+          if (el) el.textContent = `⭐ ${saveState.stars[i] || 0}`;
+          const mEl = document.getElementById(`modalStars${i}`);
+          if (mEl) mEl.textContent = String(saveState.stars[i] || 0);
+        }
+
+        const c = saveState.chest;
+        document.getElementById("countDiamond").textContent = c.diamond;
+        document.getElementById("countEmerald").textContent = c.emerald;
+        document.getElementById("countGold").textContent = c.gold;
+        document.getElementById("countIron").textContent = c.iron;
+
+        const total = c.diamond + c.emerald + c.gold + c.iron;
+        document.getElementById("topChestTotal").textContent = total;
+
+        btnToggleVoice.textContent = saveState.voiceEnabled ? "🗣️ Voz: ON" : "🤐 Voz: OFF";
+        btnToggleVoice.className = "block-btn " + (saveState.voiceEnabled ? "btn-blue" : "btn-gray");
+
+        btnToggleSound.textContent = saveState.soundEnabled ? "🔊 Som: ON" : "🔇 Som: OFF";
+        btnToggleSound.className = "block-btn " + (saveState.soundEnabled ? "btn-green" : "btn-gray");
+      }
+
+      function buildKeyboard() {
+        virtualKeyboard.innerHTML = "";
+        KB_ROWS.forEach((row) => {
+          const rowEl = document.createElement("div");
+          rowEl.className = "kb-row";
+          row.forEach((letter) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "kb-key";
+            btn.textContent = letter;
+            btn.dataset.key = letter;
+            btn.addEventListener("click", () => handleLetterInput(letter));
+            rowEl.appendChild(btn);
+          });
+          virtualKeyboard.appendChild(rowEl);
+        });
+      }
+
+      function refreshKeyboardHighlight() {
+        const keys = virtualKeyboard.querySelectorAll(".kb-key");
+        const nextExpected = targetLetters[typedIndex] || "";
+        keys.forEach((btn) => {
+          btn.classList.remove("kb-hint", "kb-correct", "kb-wrong");
+          // No Nível 1, destaca visualmente a tecla alvo
+          if (currentLevel === 1 && !isLocked && btn.dataset.key === nextExpected) {
+            btn.classList.add("kb-hint");
+          }
+        });
+      }
+
+      function setMascotsMood(happy) {
+        if (happy) {
+          gameChipImg.onerror = () => applyFallback(gameChipImg, "chipHappy");
+          gameChipImg.src = "img/chip2.webp";
+          gameMiloImg.onerror = () => applyFallback(gameMiloImg, "miloHappy");
+          gameMiloImg.src = "img/milo2.webp";
+        } else {
+          gameChipImg.onerror = () => applyFallback(gameChipImg, "chipNormal");
+          gameChipImg.src = "img/chip.webp";
+          gameMiloImg.onerror = () => applyFallback(gameMiloImg, "miloNormal");
+          gameMiloImg.src = "img/milo.webp";
+        }
+      }
+
+      /* ========================
+         7. LÓGICA DOS 4 NÍVEIS
+         ======================== */
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function startLevel(level) {
+        currentLevel = level;
+        sessionIndex = 0;
+        isLocked = false;
+        setMascotsMood(false);
+
+        if (level === 1 || level === 2) {
+          const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+          sessionQueue = shuffle(alphabet).slice(0, SESSION_TOTAL).map((ch) => ({ letter: ch }));
+        } else {
+          sessionQueue = shuffle(MINECRAFT_ITEMS).slice(0, SESSION_TOTAL);
+        }
+
+        const levelNames = {
+          1: "Nível 1 - Letras",
+          2: "Nível 2 - Sem Dica",
+          3: "Nível 3 - Inicial",
+          4: "Nível 4 - Completa"
+        };
+        hudLevelTitle.textContent = levelNames[level];
+        showScreen(screenGame);
+        loadChallenge();
+      }
+
+      function updateProgressBar() {
+        hudProgressText.textContent = `${sessionIndex} / ${SESSION_TOTAL}`;
+        const pct = Math.min(100, Math.round((sessionIndex / SESSION_TOTAL) * 100));
+        xpBarFill.style.width = `${pct}%`;
+      }
+
+      function loadChallenge() {
+        isLocked = false;
+        typedIndex = 0;
+        setMascotsMood(false);
+        feedbackBanner.textContent = "";
+        feedbackBanner.className = "feedback-banner";
+        updateProgressBar();
+
+        currentItem = sessionQueue[sessionIndex];
+
+        if (currentLevel === 1 || currentLevel === 2) {
+          const letter = currentItem.letter;
+          targetLetters = [letter];
+          itemEmoji.style.display = "none";
+          promptText.textContent = `Encontre a letra "${letter}" no teclado!`;
+          lastSpokenPrompt = `Encontre a letra ${letter} no teclado.`;
+        } else {
+          const word = currentItem.word;
+          itemEmoji.style.display = "block";
+          itemEmoji.textContent = currentItem.emoji;
+
+          if (currentLevel === 3) {
+            targetLetters = [word[0]];
+            promptText.textContent = "Digite a primeira letra desta palavra!";
+            lastSpokenPrompt = `Qual é a primeira letra de ${word.toLowerCase()}?`;
+          } else {
+            targetLetters = word.split("");
+            promptText.textContent = "Digite a palavra completa!";
+            lastSpokenPrompt = `Digite a palavra completa: ${word.toLowerCase()}.`;
+          }
+        }
+
+        renderWordSlots();
+        refreshKeyboardHighlight();
+        speakText(lastSpokenPrompt);
+      }
+
+      function renderWordSlots(errorSlotIdx = -1) {
+        wordSlots.innerHTML = "";
+        if (currentLevel === 1 || currentLevel === 2) {
+          const slot = document.createElement("div");
+          slot.className = "letter-slot " + (typedIndex > 0 ? "slot-done" : "slot-target");
+          if (errorSlotIdx === 0) slot.classList.add("slot-error");
+          slot.textContent = currentItem.letter;
+          slot.style.width = "76px";
+          slot.style.height = "82px";
+          slot.style.fontSize = "2.8rem";
+          wordSlots.appendChild(slot);
+          return;
+        }
+
+        const word = currentItem.word;
+        for (let i = 0; i < word.length; i++) {
+          const slot = document.createElement("div");
+          slot.className = "letter-slot";
+
+          if (i < targetLetters.length) {
+            if (i < typedIndex) {
+              slot.classList.add("slot-done");
+              slot.textContent = word[i];
+            } else if (i === typedIndex) {
+              slot.classList.add("slot-target");
+              slot.textContent = "_";
+            } else {
+              slot.textContent = "_";
+            }
+            if (i === errorSlotIdx) slot.classList.add("slot-error");
+          } else {
+            slot.classList.add("slot-given");
+            slot.textContent = word[i];
+          }
+          wordSlots.appendChild(slot);
+        }
+      }
+
+      function normalizeLetter(ch) {
+        return ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+      }
+
+      function handleLetterInput(rawKey) {
+        if (isLocked || !screenGame.classList.contains("active")) return;
+        const letter = normalizeLetter(rawKey);
+        if (!/^[A-Z]$/.test(letter)) return;
+
+        const expected = targetLetters[typedIndex];
+        const keyBtn = virtualKeyboard.querySelector(`.kb-key[data-key="${letter}"]`);
+
+        if (letter === expected) {
+          typedIndex++;
+          if (keyBtn) {
+            keyBtn.classList.add("kb-correct");
+            setTimeout(() => keyBtn.classList.remove("kb-correct"), 260);
+          }
+
+          if (typedIndex >= targetLetters.length) {
+            isLocked = true;
+            playSuccessSound();
+            setMascotsMood(true);
+            feedbackBanner.textContent = (currentLevel === 1 || currentLevel === 2)
+              ? `🌟 Isso mesmo! Letra ${currentItem.letter}!`
+              : `🌟 Muito bem! ${currentItem.word}!`;
+            feedbackBanner.className = "feedback-banner feedback-ok";
+            renderWordSlots();
+            refreshKeyboardHighlight();
+
+            sessionIndex++;
+            updateProgressBar();
+
+            setTimeout(() => {
+              if (sessionIndex >= SESSION_TOTAL) {
+                finishSession();
+              } else {
+                loadChallenge();
+              }
+            }, 950);
+          } else {
+            playSuccessSound();
+            feedbackBanner.textContent = "✅ Boa! Continue!";
+            feedbackBanner.className = "feedback-banner feedback-ok";
+            renderWordSlots();
+            refreshKeyboardHighlight();
+          }
+        } else {
+          playErrorSound();
+          feedbackBanner.textContent = "Quase! Tente outra letra.";
+          feedbackBanner.className = "feedback-banner feedback-err";
+          if (keyBtn) {
+            keyBtn.classList.add("kb-wrong");
+            setTimeout(() => keyBtn.classList.remove("kb-wrong"), 320);
+          }
+          renderWordSlots(typedIndex);
+        }
+      }
+
+      function finishSession() {
+        // Ganha 1 estrela no nível e 1 recompensa aleatória
+        saveState.stars[currentLevel] = (saveState.stars[currentLevel] || 0) + 1;
+        const reward = REWARDS[Math.floor(Math.random() * REWARDS.length)];
+        saveState.chest[reward.id] = (saveState.chest[reward.id] || 0) + 1;
+        saveData();
+        updateCountersUI();
+
+        const rImg = document.getElementById("victoryRewardImg");
+        rImg.onerror = () => applyFallback(rImg, reward.fallback);
+        rImg.src = reward.src;
+        rImg.alt = reward.name;
+        document.getElementById("victoryRewardName").textContent = reward.name;
+
+        showScreen(screenVictory);
+      }
+
+      /* ========================
+         8. EVENTOS & ATALHOS
+         ======================== */
+      document.querySelectorAll(".level-btn").forEach((btn) => {
+        btn.addEventListener("click", () => startLevel(Number(btn.dataset.level)));
+      });
+
+      btnHomeLogo.addEventListener("click", () => showScreen(screenHome));
+      btnBackHome.addEventListener("click", () => showScreen(screenHome));
+      btnVictoryHome.addEventListener("click", () => showScreen(screenHome));
+      btnPlayAgain.addEventListener("click", () => startLevel(currentLevel));
+      btnRepeatVoice.addEventListener("click", () => speakText(lastSpokenPrompt));
+
+      btnToggleVoice.addEventListener("click", () => {
+        saveState.voiceEnabled = !saveState.voiceEnabled;
+        if (!saveState.voiceEnabled && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        saveData();
+        updateCountersUI();
+      });
+
+      btnToggleSound.addEventListener("click", () => {
+        saveState.soundEnabled = !saveState.soundEnabled;
+        saveData();
+        updateCountersUI();
+      });
+
+      // Modal do Baú
+      function closeChestModal() {
+        chestModal.classList.remove("open");
+        clearConfirmBox.classList.remove("open");
+      }
+
+      btnOpenChest.addEventListener("click", () => {
+        updateCountersUI();
+        clearConfirmBox.classList.remove("open");
+        chestModal.classList.add("open");
+      });
+
+      document.getElementById("btnCloseChest").addEventListener("click", closeChestModal);
+      document.getElementById("btnCloseChestBottom").addEventListener("click", closeChestModal);
+      chestModal.addEventListener("click", (e) => {
+        if (e.target === chestModal) closeChestModal();
+      });
+
+      document.getElementById("btnAskClear").addEventListener("click", () => {
+        clearConfirmBox.classList.add("open");
+      });
+
+      document.getElementById("btnCancelClear").addEventListener("click", () => {
+        clearConfirmBox.classList.remove("open");
+      });
+
+      document.getElementById("btnConfirmClear").addEventListener("click", () => {
+        saveState.stars = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        saveState.chest = { diamond: 0, emerald: 0, gold: 0, iron: 0 };
+        saveData();
+        updateCountersUI();
+        clearConfirmBox.classList.remove("open");
+      });
+
+      // Suporte total ao teclado físico
+      window.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (chestModal.classList.contains("open")) {
+          if (e.key === "Escape") closeChestModal();
+          return;
+        }
+        if (screenGame.classList.contains("active") && e.key.length === 1) {
+          const norm = normalizeLetter(e.key);
+          if (/^[A-Z]$/.test(norm)) {
+            e.preventDefault();
+            handleLetterInput(norm);
+          }
+        }
+      });
+
+      // Inicialização
+      buildKeyboard();
+      updateCountersUI();
+
+      /* ========================
+         9. CONFIGURAÇÃO PWA
+         ======================== */
+      (function setupPWA() {
+        try {
+          const iconUri = window.FALLBACK_ASSETS && window.FALLBACK_ASSETS.duo
+            ? window.FALLBACK_ASSETS.duo
+            : "";
+
+          // Injeta favicon e apple-touch-icon em pixel art
+          if (iconUri) {
+            const linkIcon = document.createElement("link");
+            linkIcon.rel = "icon";
+            linkIcon.type = "image/svg+xml";
+            linkIcon.href = iconUri;
+            document.head.appendChild(linkIcon);
+
+            const appleIcon = document.createElement("link");
+            appleIcon.rel = "apple-touch-icon";
+            appleIcon.href = iconUri;
+            document.head.appendChild(appleIcon);
+          }
+
+          // Cria Web App Manifest dinamicamente (single-file)
+          const manifest = {
+            name: "Chip e Milo - Português",
+            short_name: "Chip e Milo",
+            description: "Jogo educativo de alfabetização em português com o Chip e o Milo.",
+            start_url: "./",
+            display: "standalone",
+            orientation: "any",
+            background_color: "#F97316",
+            theme_color: "#F97316",
+            lang: "pt-BR",
+            icons: iconUri
+              ? [
+                  {
+                    src: iconUri,
+                    sizes: "192x192",
+                    type: "image/svg+xml",
+                    purpose: "any maskable"
+                  },
+                  {
+                    src: iconUri,
+                    sizes: "512x512",
+                    type: "image/svg+xml",
+                    purpose: "any maskable"
+                  }
+                ]
+              : []
+          };
+
+          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const manifestLink = document.createElement("link");
+          manifestLink.rel = "manifest";
+          manifestLink.href = manifestUrl;
+          document.head.appendChild(manifestLink);
+
+          // Registra Service Worker via Blob URL (funciona em HTTPS / localhost)
+          if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+            const swCode = `
+              const CACHE_NAME = 'chip-milo-portugues-v1';
+              self.addEventListener('install', (event) => {
+                self.skipWaiting();
+                event.waitUntil(
+                  caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
+                );
+              });
+              self.addEventListener('activate', (event) => {
+                event.waitUntil(self.clients.claim());
+              });
+              self.addEventListener('fetch', (event) => {
+                event.respondWith(
+                  caches.match(event.request).then((cached) => {
+                    return cached || fetch(event.request).then((response) => {
+                      if (response && response.status === 200 && response.type === 'basic') {
+                        const clone = response.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                      }
+                      return response;
+                    }).catch(() => cached);
+                  })
+                );
+              });
+            `;
+            const swBlob = new Blob([swCode], { type: "application/javascript" });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+          }
+        } catch (e) {
+          // Ignora erros em ambientes com restrição de Blob/SW
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
