@@ -1,0 +1,26 @@
+{
+  "name": "Chip e Milo - Português",
+  "short_name": "Chip e Milo - Português",
+  "description": "Jogo educativo de alfabetização em português com o Chip e o Milo.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F97316",
+  "theme_color": "#F97316",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "img/milo_and_chip.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/milo_and_chip.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}

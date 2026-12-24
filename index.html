@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Chip e Milo - Português" />
   <meta name="description" content="Jogo educativo de alfabetização em português com o Chip e o Milo." />
+  <link rel="manifest" href="manifest.json" />
   <title>Aprendendo Português com o Chip e Milo</title>
 
   <!-- Fallbacks SVG em Pixel Art (Data URIs) definidos antes do carregamento do corpo -->
@@ -1028,11 +1029,11 @@
     <header class="top-bar">
       <div class="brand-mini" id="btnHomeLogo" title="Voltar ao início">
         <span>🟧</span>
-        <span>Chip &amp; Milo</span>
-        <span>🐦</span>
+        <span>Chip e Milo aprendendo Português</span>
       </div>
 
       <div class="top-controls">
+        <button id="btnInstallApp" class="block-btn btn-orange" type="button" style="display:none;" title="Instalar aplicativo">📲 Instalar</button>
         <button id="btnToggleVoice" class="block-btn btn-blue" type="button">🗣️ Voz: ON</button>
         <button id="btnToggleSound" class="block-btn btn-green" type="button">🔊 Som: ON</button>
         <button id="btnOpenChest" class="block-btn btn-gold" type="button">🧰 Baú (<span id="topChestTotal">0</span>)</button>
@@ -1805,12 +1806,15 @@
          9. CONFIGURAÇÃO PWA
          ======================== */
       (function setupPWA() {
+        const btnInstallApp = document.getElementById("btnInstallApp");
+        let deferredPrompt = null;
+
+        // Injeta favicon e apple-touch-icon em pixel art caso não existam ícones externos
         try {
           const iconUri = window.FALLBACK_ASSETS && window.FALLBACK_ASSETS.duo
             ? window.FALLBACK_ASSETS.duo
             : "";
 
-          // Injeta favicon e apple-touch-icon em pixel art
           if (iconUri) {
             const linkIcon = document.createElement("link");
             linkIcon.rel = "icon";
@@ -1823,76 +1827,35 @@
             appleIcon.href = iconUri;
             document.head.appendChild(appleIcon);
           }
+        } catch (e) {}
 
-          // Cria Web App Manifest dinamicamente (single-file)
-          const manifest = {
-            name: "Chip e Milo - Português",
-            short_name: "Chip e Milo",
-            description: "Jogo educativo de alfabetização em português com o Chip e o Milo.",
-            start_url: "./",
-            display: "standalone",
-            orientation: "any",
-            background_color: "#F97316",
-            theme_color: "#F97316",
-            lang: "pt-BR",
-            icons: iconUri
-              ? [
-                  {
-                    src: iconUri,
-                    sizes: "192x192",
-                    type: "image/svg+xml",
-                    purpose: "any maskable"
-                  },
-                  {
-                    src: iconUri,
-                    sizes: "512x512",
-                    type: "image/svg+xml",
-                    purpose: "any maskable"
-                  }
-                ]
-              : []
-          };
+        // Captura o evento de instalação nativo do navegador
+        window.addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          if (btnInstallApp) btnInstallApp.style.display = "inline-flex";
+        });
 
-          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-          const manifestUrl = URL.createObjectURL(manifestBlob);
-          const manifestLink = document.createElement("link");
-          manifestLink.rel = "manifest";
-          manifestLink.href = manifestUrl;
-          document.head.appendChild(manifestLink);
+        if (btnInstallApp) {
+          btnInstallApp.addEventListener("click", async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            btnInstallApp.style.display = "none";
+          });
+        }
 
-          // Registra Service Worker via Blob URL (funciona em HTTPS / localhost)
-          if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-            const swCode = `
-              const CACHE_NAME = 'chip-milo-portugues-v1';
-              self.addEventListener('install', (event) => {
-                self.skipWaiting();
-                event.waitUntil(
-                  caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
-                );
-              });
-              self.addEventListener('activate', (event) => {
-                event.waitUntil(self.clients.claim());
-              });
-              self.addEventListener('fetch', (event) => {
-                event.respondWith(
-                  caches.match(event.request).then((cached) => {
-                    return cached || fetch(event.request).then((response) => {
-                      if (response && response.status === 200 && response.type === 'basic') {
-                        const clone = response.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-                      }
-                      return response;
-                    }).catch(() => cached);
-                  })
-                );
-              });
-            `;
-            const swBlob = new Blob([swCode], { type: "application/javascript" });
-            const swUrl = URL.createObjectURL(swBlob);
-            navigator.serviceWorker.register(swUrl).catch(() => {});
-          }
-        } catch (e) {
-          // Ignora erros em ambientes com restrição de Blob/SW
+        window.addEventListener("appinstalled", () => {
+          deferredPrompt = null;
+          if (btnInstallApp) btnInstallApp.style.display = "none";
+        });
+
+        // Registra o Service Worker tradicional (sw.js)
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+          });
         }
       })();
     })();
